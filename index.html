@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuenta regresiva - Mónica & Jonathan</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f7f3ec;
+  font-family: Georgia, serif;
+  color: #806b50;
+  text-align: center;
+}
+.contenedor {
+  padding: 30px 15px;
+  width: 100%;
+}
+h1 {
+  font-size: 30px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+p {
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.bloque {
+  background: #fffdf9;
+  border: 1px solid #d7c5a5;
+  border-radius: 10px;
+  padding: 18px 12px;
+  min-width: 65px;
+}
+.numero {
+  display: block;
+  font-size: 32px;
+}
+.etiqueta {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>Mónica & Jonathan</h1>
+  <p>FALTA POCO PARA NUESTRO GRAN DÍA</p>
+  <div class="contador">
+    <div class="bloque"><span class="numero" id="dias">0</span><span class="etiqueta">DÍAS</span></div>
+    <div class="bloque"><span class="numero" id="horas">0</span><span class="etiqueta">HORAS</span></div>
+    <div class="bloque"><span class="numero" id="minutos">0</span><span class="etiqueta">MINUTOS</span></div>
+    <div class="bloque"><span class="numero" id="segundos">0</span><span class="etiqueta">SEGUNDOS</span></div>
+  </div>
+  <p>20 DE MARZO DE 2027 · 5:00 P. M.</p>
+</div>
+<script>
+const fechaBoda = new Date("2027-03-20T17:00:00-06:00").getTime();
+
+function actualizarContador() {
+  const ahora = new Date().getTime();
+  const diferencia = fechaBoda - ahora;
+
+  if (diferencia <= 0) {
+    document.querySelector(".contador").innerHTML = "¡Hoy es nuestro gran día!";
+    return;
+  }
+
+  document.getElementById("dias").textContent = Math.floor(diferencia / 86400000);
+  document.getElementById("horas").textContent = Math.floor((diferencia % 86400000) / 3600000);
+  document.getElementById("minutos").textContent = Math.floor((diferencia % 3600000) / 60000);
+  document.getElementById("segundos").textContent = Math.floor((diferencia % 60000) / 1000);
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+</script>
+</body>
+</html>
